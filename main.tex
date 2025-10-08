@@ -1,0 +1,128 @@
+\documentclass{report}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\newtheorem{theorem}{Theorem}[section]
+\title{Tesi}
+\author{Leonardo Bianciardi}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{Description of graphene}
+\section{Characteristics of graphene}
+Graphene is a single sheet of carbon atoms arranged in a honeycomb lattice. 
+It is isolated from graphite, a layered material in which the bonds between the layers of honeycomb lattices are weak.\\
+Carbon has four valence electrons, three of which form strong $\sigma$-bonds (s,$P_x$,$P_y$) and one ($P_z$) forms the weaker $\pi$-bond between layers.\\ 
+In this way, it is possible to isolate a 2-D single layer of graphite.\\
+The lattice contains two atoms per unit cell. They belong to two sublattices, A and B, with each atom of subblattice A surrounded by three atoms of sublattice B and vice versa. So, the honeycomb structure is the result of the union between two Bravais lattices, which are triangular lattices in which each atom is of the same type.\\
+The graphene lattice is not simple (the unit cell contains two inequivalent atoms), and to create the lattice we have to repeat periodically the two basis vectors $\textbf{d}_1$ and $\textbf{d}_2$. Thus a set of relation $\textbf{t}_n=n_1\textbf{t}_1+n_2\textbf{t}_2, n_i\in \mathcal{Z}$ is needed.\\
+Consequently, we have two sets of crystal sites described by $\textbf{t}_n+\textbf{d}_1$ and $\textbf{t}_n+\textbf{d}_2$, as it can be seen the basis vectors specify the atom position inside the unit cell. If $a=2,46$ Å is the lattice constant of graphene it holds:
+\label{eq1.1}
+\begin{equation}
+\begin{split}
+\textbf{t}_1=a(\frac{1}{2};\frac{\sqrt{3}}{2}) \qquad \textbf{t}_2=a(-\frac{1}{2};\frac{\sqrt{3}}{2})\\
+\textbf{d}_1=a(0;0) \qquad \textbf{d}_2=a(0;\frac{\sqrt{3}}{3})\\
+\end{split}
+\end{equation}
+In order to characterize the first Brillouin zone we need to introduce the reciprocal lattice:\\
+\begin{equation}\label{eq1.2}
+\textbf{t}_i\cdot\textbf{b}_j=2\pi\delta_{ij}
+\end{equation}\\ with the points in the reciprocal lattice described by:\\ $\textbf{b}_m=m_1\textbf{b}_1+m_2\textbf{b}_2$\\
+The elementary cell of the reciprocal lattice is defined as the first Brillouin zone. Defining $\textbf{b}_i$ as:
+\begin{equation}
+\textbf{b}_2=\frac{2\pi}{a}(u_1;v_1) \qquad
+\textbf{b}_2=\frac{2\pi}{a}(u_2;v_2)
+\end{equation}\\
+and substituting it in equation (1.2), by solving the obtained systems the result holds:
+$\textbf{b}_1=\frac{2\pi}{a}(1;\frac{\sqrt{3}}{3}) \qquad \textbf{b}_1=\frac{2\pi}{a}(-1;\frac{\sqrt{3}}{3})$.
+Between these two basis vectors there is a $\frac{\pi}{3}$ angle, so each point of the reciprocal lattice will have six other points around. The definition of Wigner-Seitz cell, which establishes that the first Brillouin zone is that region of space constructed around one point of the reciprocal lattice by connecting the midsections of the nearest neighbors. By applying it to graphene, a hexagonal Brillouin zone with particular high symmetry points is obtained. The values of this points are:
+\begin{equation}
+\begin{split}
+    \Gamma=(0;0)\qquad Q=\frac{2\pi}{a}(\frac{1}{2};\frac{\sqrt{3}}{6})\\
+    K=\frac{2\pi}{a}(\frac{2}{3};0)\qquad K'=\frac{2\pi}{a}(-\frac{2}{3};0)
+\end{split}
+\end{equation}
+The most important are K and K', called Dirac points, because the dispersion relation in their proximity resembles the one of photons. For graphene, around Dirac points, is $E(\textbf{K})=v_f|\textbf{K}|$ and for photons is the same, but with c in the place of $v_f$. Electrons in proximity of Dirac points behave as massless fermions that travel at Fermi velocity, which experimentally gives value as high as  $v_f=\frac{1}{300}c$. It's the only 2-D material with a linear dispersion relation instead of a parabolic one.
+\section{Bloch's theorem}
+Bloch's theorem is a key result for solid state physics.
+\begin{theorem}[Bloch's theorem]
+Any physically acceptable solution of the Schrödinger equation in a periodic potential takes the form of a travelling plane wave modulated on the microscopic scale by an appropriate function with the lattice periodicity.\\
+$\psi_k=e^{ikx}u_k(x)$, where $u_k(x)$ contains the periodicity of the crystal lattice.
+\end{theorem}[Bloch's theorem]
+A proof of it can be found by considering the wave equation of one electron in a crystal and remembering that $U(x)=U(x+a)$, so the potential, being invariant under a crystal translation, can be written as a Fourier series in the reciprocal lattice vectors G:
+$U(x)=\sum_GU_Ge^{iGx}$.\\
+So, the wave equation becomes:
+$(\frac{P^2}{2m}+\sum_GU_Ge^{iGx})\psi(x)=\epsilon\psi(x)$\\
+This equation is written in the one electron approximation, where the wave function describes the motion of one electron in the potential of the crystal cores and in the average potential of the others conductive electrons.\\
+It is possible to write the wave function as a Fourier series summed over all the wave factors permitted by the boundary conditions $\psi(x)=\sum_kC_ke^{ikx}$, by keeping in mind that the set of values k has the form of $\frac{2\pi n}{L}, L=na$, because the boundary conditions in a crystal are required to be periodic.\\
+If we substitute this form of the wave function in the wave equation we obtain, by imposing that each side has to have the same Fourier components, the following equation:
+\begin{equation}
+    (\frac{\hbar^2k^2}{2m}-\epsilon)C_k+\sum_GU_GC_{k-G}=0
+\end{equation}
+If we find the C's from equation (1.5) we obtain (remembering that $C_k$ and $C_{k-G}$ are equivalent):
+$\psi_k(x)=\sum_GC_{k-G}e^{i(k-G)x}$, which may be rearranged as:
+\begin{equation}
+\begin{split}
+\psi_k(x)=(\sum_GC_{k-G}e^{-ikG})e^{ikx}=e^{ikx}u_k(x)\\
+u_k(x)=(\sum_GC_{k-G}e^{-ikG})
+\end{split}
+\end{equation}
+Because $u_k(x)$ is a Fourier series over the reciprocal lattice vectors it is invariant under any crystal translations $\textbf{T}=u_1\textbf{a}_1+u_2\textbf{a}_2+u_3\textbf{a}_3$, so $u_k(x)=u_k(x+T)$. It is directly verifiable:\\
+$u_k(x+T)=\sum_GC_{k-G}e^{-iG(x+T)}=e^{-iGT}(\sum_GC_{k-G}e^{-iGx})=e^{iGT}u_k(x)$\\
+Recalling that, by definition, $a_j\cdot b_i=2\pi\delta_{ij}$, it can be evaluated:$e^{-iGT}=e^{-i(v_1\textbf{b}_1+v_2\textbf{b}_2+v_3\textbf{b}_3)(u_1\textbf{a}_1+u_2\textbf{a}_2+u_3\textbf{a}_3)}=e^{-i2\pi(v_1u_1+v_2u_2+v_3u_3)}=1$, because $v_1u_1+v_2u_2+v_3u_3$ is a sum of integer, so it is one of them itself.\\
+This proof of the Bloch's theorem is valid even when the $\psi_k$ are degenerate.
+\section{Tight Binding description of graphene}
+The tight binding method aims to describe the band structure of a material with a linear combination of atomic orbitals.\\
+In the case of graphene it is sufficient to include in the model only the 2$P_z$ orbitals that forms the $\pi$-bonds, as they are the ones that confers to graphene its peculiar electronic properties. The $\sigma$-bonds are more strongly bound and they only confer rigidity and mechanical stability to the material.\\
+Two Bloch sums are constructed as: (one for each sub-lattice)\\
+$\Phi_A(\textbf{r},\textbf{k})=\frac{1}{\sqrt{N}}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}\Phi_{z_A}(\textbf{r}-\textbf{d}_1-\textbf{t}_n)$\\
+$\Phi_B(\textbf{r},\textbf{k})=\frac{1}{\sqrt{N}}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}\Phi_{z_B}(\textbf{r}-\textbf{d}_2-\textbf{t}_n)$\\
+Where $\Phi_{z_j}\quad j=A,B$ is the normalized 2$P_z$ state located on the $j-th$ sub-lattice of the atom individuated by the $\textbf{t}_n$ transalation. The following notation is introduced:\\
+$\Phi_A(\textbf{r},\textbf{k})=\frac{1}{\sqrt{N}}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}|A,\textbf{t}_n\rangle$\\
+$\Phi_B(\textbf{r},\textbf{k})=\frac{1}{\sqrt{N}}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}|B,\textbf{t}_n\rangle$\\
+In this description the overlap between neighboring 2$P_z$ orbitals is neglected, so $\langle A,\textbf{t}_m|B,\textbf{t}_n\rangle=\delta_{AB}\delta_{nm}$. Another approximation is by neglecting the hopping of electrons between non-neighboring atoms. Thus the effect of the nearest-neighbor Hamiltonian on the Bloch states is the following:\\
+$H\Phi_A(\textbf{r},\textbf{k})=\frac{1}{\sqrt{N}}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}[\epsilon|A,\textbf{t}_n\rangle+t\sum_{\textbf{t'}_n}|B,\textbf{t'}_n\rangle]$\\
+$H\Phi_B(\textbf{r},\textbf{k})=\frac{1}{\sqrt{N}}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}[\epsilon|B,\textbf{t}_n\rangle+t\sum_{\textbf{t'}_n}|A,\textbf{t'}_n\rangle]$\\
+Where $\textbf{t'}_n$ stands for the nearest-neighbor sites.\\
+It is possible to then compute the Hamiltonian reduced in the Bloch states space:\\
+\begin{equation}
+\begin{split}
+\langle\Phi_A|H|\Phi_A\rangle=\frac{1}{N}\sum_{\textbf{t}n,\textbf{t}m}e^{i\textbf{k}\textbf{t}_n}e^{-i\textbf{k}\textbf{t}_m}\epsilon\delta_{nm}=\\
+\frac{1}{N}\sum_{\textbf{t}_n}e^{i\textbf{k}\textbf{t}_n}e^{-i\textbf{k}\textbf{t}_n}\epsilon=\\
+\frac{1}{N}\epsilon N=\epsilon
+\end{split}
+\end{equation}
+For the same reason $\langle\Phi_B|H|\Phi_B\rangle=\epsilon$.\\
+The off-diagonal elements:
+\begin{equation}
+\begin{split}
+\langle\Phi_B|H|\Phi_A\rangle=\frac{1}{N}\sum_{\textbf{t}n,\textbf{t}m}e^{i\textbf{k}\textbf{t}_n}e^{-i\textbf{k}\textbf{t}_m}t\sum_{\textbf{t'}_n}\delta_{nn'}=\\
+\frac{1}{N}\sum_{\textbf{t}_n,\textbf{t'}_n}te^{i\textbf{k}(\textbf{t}_n-\textbf{t'}_n)}=\\
+\frac{1}{N}\sum_{\textbf{t}_0}te^{i\textbf{k}\textbf{t}_0}\\
+\end{split}
+\end{equation}
+The index $\textbf{t}_0$ represents the three nearest neighbors vectors, which are the same for the sites in each sub-lattice, except for a minus sign. These vectors are: $\textbf{t}_0=\textbf{d}_2;\textbf{d}_2-\textbf{t}_1;\textbf{d}_2-\textbf{t}_2$. By substituting in (1.8) it follows the off-diagonal element:\\
+$\langle\Phi_B|H|\Phi_A\rangle=\frac{1}{N}e^{i\textbf{k}\textbf{d}_2}t[1+e^{-i\textbf{k}\textbf{t}_1}+e^{-i\textbf{k}\textbf{t}_2}]=t[1+e^{-i\textbf{k}\textbf{t}_1}+e^{-i\textbf{k}\textbf{t}_2}]=tF(\textbf{k)}$\\
+In the last passage the constant phase factors were removed and the notation $F(\textbf{K})=[1+e^{-i\textbf{k}\textbf{t}_1}+e^{-i\textbf{k}\textbf{t}_2}]$ was added. Similarly $\langle\Phi_A|H|\Phi_B\rangle=tF(\textbf{k})^*$.\\
+So, the resulting Hamiltonian is:\\
+$H=\begin{bmatrix}
+    \epsilon & tF(\textbf{k})\\
+    tF(\textbf{k})^* & \epsilon
+\end{bmatrix}$\\
+Whose eigenvalues can be easily calculated, to find the band structure:\\
+$Det(H-E\mathcal{I})=0\implies(\epsilon-E)^2-t^2|F(\textbf{k})|^2=0\implies E(\textbf{k})=\epsilon\pm t|F(\textbf{k})|$\\
+If we consider $\textbf{k}=(k_x;k_y)$ and the values of equation (1.1) it is obtained:\\
+$F(\textbf{k})=1+e^{\frac{-iak_x}{2}}e^{\frac{-ia\sqrt{3}k_y}{2}}+e^{\frac{iak_x}{2}}e^{\frac{-ia\sqrt{3}k_x}{2}}=1+e^{\frac{-ia\sqrt{3}k_x}{2}}[e^{\frac{-iak_x}{2}}+e^{\frac{iak_x}{2}}]=1+2\cos(\frac{ak_x}{2})e^{\frac{-ia\sqrt{3}k_x}{2}}$\\
+From which:\\
+$|F(\textbf{k})|^2=1+4\cos{(\frac{ak_x}{2})}\cos{(\frac{a\sqrt{3}k_y}{2})}+4\cos^2{(\frac{ak_x}{2})}$\\
+By imposing $\epsilon=0$ and considering the plus sign for the conduction band and the minus sign for the valence band, the band structure of graphene can be plot by making $\textbf{k}$ change in the first Brillouin zone. The final dispersion relation for the undriven graphene is then:
+\begin{equation}
+    E(\textbf{k})=\pm t\sqrt{1+4\cos{(\frac{ak_x}{2})}\cos{(\frac{a\sqrt{3}k_y}{2})}+4\cos^2{(\frac{ak_x}{2})}}
+\end{equation}.
+    
+
+
+
+
+
+\end{document}
